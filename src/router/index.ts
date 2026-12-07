@@ -99,6 +99,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: "월간 하이라이트" }
       },
       {
+        path: "/videos",
+        name: "videos",
+        component: () => import("@/views/VideosView.vue"),
+        meta: { title: "영상 관리" }
+      },
+      {
         path: "/app-config",
         name: "app-config",
         component: () => import("@/views/AppConfigView.vue"),

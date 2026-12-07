@@ -498,3 +498,27 @@ export interface HighlightRunResult {
   skipped: number;
   failed: number;
 }
+
+export interface VideoPolicy {
+  limitLv1: number;
+  limitLv5: number;
+  limitLv10: number;
+  limitLv15: number;
+  limitLv20: number;
+  maxSizeMb: number;
+}
+
+export interface AdminVideo {
+  videoId: number;
+  groupRoomName: string | null;
+  uploaderName: string | null;
+  title: string;
+  sizeBytes: number;
+  createdAt: string;
+}
+
+export interface AdminVideoPage {
+  items: AdminVideo[];
+  totalElements: number;
+  totalPages: number;
+}
