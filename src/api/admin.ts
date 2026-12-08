@@ -16,10 +16,14 @@ import type {
   AdminUpdateCharacterRequest,
   AdminUpsertRowRequest,
   CoinGrant,
+  GenerateHighlightRequest,
+  HighlightRunResult,
   AdminUser,
   AdminUserTitle,
   AdminWriteResult,
   AppConfig,
+  AdminVideoPage,
+  VideoPolicy,
   CreateNicknameExhibitRequest,
   TitleCatalogItem,
   DashboardSummary,
@@ -254,6 +258,23 @@ export const adminApi = {
   updateAppConfig: (body: AppConfig) =>
     http.put<AppConfig>(`${API}/app-config`, body).then((r) => r.data),
 
+  // ── Video (영상 업로드 한도 · 관리) ──
+
+  getVideoPolicy: () => http.get<VideoPolicy>(`${API}/video-policy`).then((r) => r.data),
+
+  updateVideoPolicy: (body: VideoPolicy) =>
+    http.put<VideoPolicy>(`${API}/video-policy`, body).then((r) => r.data),
+
+  listVideos: (page: number, size = 20) =>
+    http
+      .get<AdminVideoPage>(`${API}/videos`, { params: { page, size } })
+      .then((r) => r.data),
+
+  getVideoPlayUrl: (videoId: number) =>
+    http.get<{ url: string }>(`${API}/videos/${videoId}/play`).then((r) => r.data),
+
+  deleteVideo: (videoId: number) => http.delete(`${API}/videos/${videoId}`),
+
   // ── Event (시즌 이벤트: 경험치 배수 · 코인 전체 지급) ──
 
   getExpEvent: () => http.get<ExpEvent>(`${API}/events/exp`).then((r) => r.data),
@@ -269,6 +290,12 @@ export const adminApi = {
     http
       .get<AdminPageResponse<CoinGrant>>(`${API}/events/coin-grants`, { params })
       .then((r) => r.data),
+
+  // ── Highlight (월간 하이라이트 수동 생성) ──
+
+  /** 스케줄러와 같은 로직을 즉시 실행. 확인 모달을 거친 뒤에만 호출한다. */
+  generateHighlights: (body: GenerateHighlightRequest) =>
+    http.post<HighlightRunResult>(`${API}/highlights/generate`, body).then((r) => r.data),
 
   // ── Region Map (지도 채움) ──
 

@@ -478,3 +478,47 @@ export interface RevealPiiRequest extends PiiTarget {
 export interface RevealPiiResponse {
   fields: Record<string, string | null>;
 }
+
+// ── 월간 하이라이트 수동 생성 ──
+export interface GenerateHighlightRequest {
+  /** yyyy-MM. 비우면 서버가 지난달(KST)로 처리 */
+  month?: string;
+  groupRoomId?: number;
+  /** true 면 이미 있는 하이라이트도 지우고 다시 만든다(알림 없음) */
+  regenerate?: boolean;
+  notify?: boolean;
+  /** true 면 생성 없이 이미 있는 하이라이트의 알림만 재발송 */
+  resendOnly?: boolean;
+}
+
+export interface HighlightRunResult {
+  month: string;
+  targetGroups: number;
+  created: number;
+  skipped: number;
+  failed: number;
+}
+
+export interface VideoPolicy {
+  limitLv1: number;
+  limitLv5: number;
+  limitLv10: number;
+  limitLv15: number;
+  limitLv20: number;
+  maxSizeMb: number;
+}
+
+export interface AdminVideo {
+  videoId: number;
+  groupRoomName: string | null;
+  uploaderName: string | null;
+  title: string;
+  sizeBytes: number;
+  createdAt: string;
+}
+
+export interface AdminVideoPage {
+  items: AdminVideo[];
+  totalElements: number;
+  totalPages: number;
+}
