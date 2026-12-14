@@ -2,7 +2,8 @@
 import { onMounted, ref } from "vue";
 import { adminApi } from "@/api/admin";
 import { extractErrorMessage } from "@/api/http";
-import type { AppConfig } from "@/types/api";
+import { SEASON_THEMES } from "@/types/api";
+import type { AppConfig, SeasonThemeCode } from "@/types/api";
 
 const noticeEnabled = ref(false);
 const noticeMessage = ref("");
@@ -10,6 +11,9 @@ const feedbackEnabled = ref(false);
 const feedbackUrl = ref("");
 const maintenanceEnabled = ref(false);
 const maintenanceMessage = ref("");
+// 시즌 디자인 — 서버가 값을 안 주면(구버전 서버) null 로 두고 저장 때 보내지 않는다.
+const seasonTheme = ref<SeasonThemeCode | null>(null);
+const savedSeason = ref<SeasonThemeCode | null>(null);
 
 const loading = ref(false);
 const saving = ref(false);
@@ -23,6 +27,8 @@ function apply(c: AppConfig) {
   feedbackUrl.value = c.feedbackUrl;
   maintenanceEnabled.value = c.maintenanceEnabled ?? false;
   maintenanceMessage.value = c.maintenanceMessage ?? "";
+  seasonTheme.value = c.seasonTheme ?? null;
+  savedSeason.value = c.seasonTheme ?? null;
 }
 
 async function load() {
@@ -47,7 +53,8 @@ async function save() {
       feedbackEnabled: feedbackEnabled.value,
       feedbackUrl: feedbackUrl.value,
       maintenanceEnabled: maintenanceEnabled.value,
-      maintenanceMessage: maintenanceMessage.value
+      maintenanceMessage: maintenanceMessage.value,
+      ...(seasonTheme.value ? { seasonTheme: seasonTheme.value } : {})
     });
     apply(res);
     savedAt.value = new Date().toLocaleTimeString("ko-KR", {
@@ -66,6 +73,38 @@ onMounted(load);
 <template>
   <div class="space-y-4 max-w-2xl">
     <p v-if="errorMessage" class="text-sm text-rose-600">{{ errorMessage }}</p>
+
+    <!-- 시즌 디자인 -->
+    <div class="card p-5 space-y-4">
+      <div>
+        <h2 class="font-semibold text-ink-800">시즌 디자인</h2>
+        <p class="text-xs text-ink-400 mt-0.5">
+          앱 전체 색과 장식이 바뀝니다. 저장 후 사용자가 앱을 새로 켤 때 적용돼요
+          (켜져 있는 앱은 다음 실행부터).
+        </p>
+      </div>
+      <p v-if="!loading && seasonTheme === null" class="text-xs text-rose-600">
+        서버가 시즌 디자인을 지원하지 않습니다 — 서버 v2.8.0 이상이 필요해요.
+      </p>
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button
+          v-for="s in SEASON_THEMES"
+          :key="s.code"
+          type="button"
+          class="text-left rounded-xl border px-4 py-3 transition"
+          :class="seasonTheme === s.code
+            ? 'border-rose-400 bg-rose-50 ring-1 ring-rose-300'
+            : 'border-ink-200 hover:bg-ink-50'"
+          @click="seasonTheme = s.code"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-ink-800">{{ s.label }}</span>
+            <span v-if="savedSeason === s.code" class="text-[11px] text-emerald-600">적용 중</span>
+          </div>
+          <p class="text-xs text-ink-400 mt-0.5">{{ s.desc }}</p>
+        </button>
+      </div>
+    </div>
 
     <!-- 대공지(전광판) -->
     <div class="card p-5 space-y-4">
