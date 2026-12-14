@@ -292,7 +292,16 @@ export interface AppConfig {
   maintenanceEnabled: boolean;
   /** 점검 안내 문구(빈 값 = 앱 기본 문구) */
   maintenanceMessage: string;
+  /** 시즌 디자인 코드 — 앱 전체 색·장식이 바뀐다 (서버 v2.8.0+) */
+  seasonTheme?: SeasonThemeCode;
 }
+
+/** 시즌 디자인. 서버 SeasonTheme · 앱 Season enum 과 같은 코드. 새 시즌은 세 곳에 함께 추가. */
+export const SEASON_THEMES = [
+  { code: "NONE", label: "기본", desc: "코랄 기본 디자인" },
+  { code: "CHRISTMAS", label: "크리스마스", desc: "베리 레드 · 전나무 그린, 눈 · 전구 · 산타 모자 · D-day" },
+] as const;
+export type SeasonThemeCode = (typeof SEASON_THEMES)[number]["code"];
 
 // ── Report (신고 관리) ──
 export type ReportStatus = "PENDING" | "RESOLVED" | "DISMISSED";
