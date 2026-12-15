@@ -50,7 +50,7 @@ onMounted(load);
         :value="formatNumber(summary?.totalUsers)"
         :caption="summary ? `관리자 ${summary.adminUsers}명 포함` : undefined"
         :icon="UsersIcon"
-        tone="coral"
+        tone="accent"
       />
       <StatCard
         label="활성 그룹방"

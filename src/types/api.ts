@@ -297,9 +297,22 @@ export interface AppConfig {
 }
 
 /** 시즌 디자인. 서버 SeasonTheme · 앱 Season enum 과 같은 코드. 새 시즌은 세 곳에 함께 추가. */
+// swatch 는 미리보기용 — 앱 lib/theme/season.dart 의 SeasonPalette(primary · 히어로 그라데이션) 색.
 export const SEASON_THEMES = [
-  { code: "NONE", label: "기본", desc: "코랄 기본 디자인" },
-  { code: "CHRISTMAS", label: "크리스마스", desc: "베리 레드 · 전나무 그린, 눈 · 전구 · 산타 모자 · D-day" },
+  {
+    code: "NONE",
+    label: "기본",
+    emoji: "🌸",
+    desc: "코랄 기본 디자인 · 활짝 모찌 로고 (앱 2.6.2+)",
+    swatch: ["#FF9A76", "#FF6B6B", "#F9527F"],
+  },
+  {
+    code: "CHRISTMAS",
+    label: "크리스마스",
+    emoji: "🎄",
+    desc: "베리 레드 · 전나무 그린, 눈 · 전구 · 산타 모자 · D-day",
+    swatch: ["#E4616A", "#C53347", "#1F5240"],
+  },
 ] as const;
 export type SeasonThemeCode = (typeof SEASON_THEMES)[number]["code"];
 

@@ -31,8 +31,8 @@ async function onSubmit() {
 </script>
 
 <template>
-  <div class="min-h-screen grid lg:grid-cols-2 bg-ink-50">
-    <div class="hidden lg:flex relative bg-gradient-to-br from-accent-soft via-accent to-accent-strong overflow-hidden">
+  <div class="min-h-screen grid lg:grid-cols-2 bg-white">
+    <div class="hidden lg:flex relative bg-gradient-to-br from-accent-light via-accent to-accent-deep overflow-hidden">
       <div class="absolute inset-0">
         <div
           class="absolute -top-24 -left-20 h-80 w-80 rounded-full bg-white/25 blur-3xl"
@@ -43,7 +43,7 @@ async function onSubmit() {
       </div>
       <div class="relative z-10 p-14 flex flex-col justify-between text-white">
         <div class="flex items-center gap-3">
-          <img src="/favicon.svg" alt="디그팟" class="h-10 w-10 rounded-2xl shadow-lg" />
+          <img src="/favicon.svg" alt="디그팟" class="h-11 w-11 rounded-2xl shadow-lg ring-1 ring-white/20" />
           <span class="text-sm font-bold tracking-wider">디그팟 · Admin</span>
         </div>
         <div class="space-y-4 max-w-md">
@@ -60,12 +60,12 @@ async function onSubmit() {
     </div>
 
     <div class="flex items-center justify-center p-8">
-      <form class="card w-full max-w-md p-8 space-y-6" @submit.prevent="onSubmit">
+      <form class="w-full max-w-sm space-y-7" @submit.prevent="onSubmit">
         <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
           <img
             src="/favicon.svg"
             alt="디그팟"
-            class="h-12 w-12 rounded-2xl shadow-coral mb-4 lg:hidden"
+            class="h-12 w-12 rounded-2xl shadow-accent mb-4 lg:hidden"
           />
           <h1 class="text-2xl font-extrabold tracking-tight text-ink-800">관리자 로그인</h1>
           <p class="mt-1.5 text-sm text-ink-500">

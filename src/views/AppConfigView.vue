@@ -4,6 +4,9 @@ import { adminApi } from "@/api/admin";
 import { extractErrorMessage } from "@/api/http";
 import { SEASON_THEMES } from "@/types/api";
 import type { AppConfig, SeasonThemeCode } from "@/types/api";
+import { useAppStatusStore } from "@/stores/appStatus";
+
+const appStatus = useAppStatusStore();
 
 const noticeEnabled = ref(false);
 const noticeMessage = ref("");
@@ -29,6 +32,7 @@ function apply(c: AppConfig) {
   maintenanceMessage.value = c.maintenanceMessage ?? "";
   seasonTheme.value = c.seasonTheme ?? null;
   savedSeason.value = c.seasonTheme ?? null;
+  appStatus.apply(c); // 상단 바 시즌·점검 표시도 함께 맞춘다
 }
 
 async function load() {
@@ -72,6 +76,10 @@ onMounted(load);
 
 <template>
   <div class="space-y-4 max-w-2xl">
+    <p class="text-sm text-ink-500">
+      앱 전체에 바로 반영되는 설정입니다 — 시즌 디자인, 그룹홈 대공지, 개발자 소개 링크,
+      서버 점검 모드. 맨 아래 <b class="text-ink-700">저장</b>을 눌러야 적용돼요.
+    </p>
     <p v-if="errorMessage" class="text-sm text-rose-600">{{ errorMessage }}</p>
 
     <!-- 시즌 디자인 -->
@@ -86,24 +94,50 @@ onMounted(load);
       <p v-if="!loading && seasonTheme === null" class="text-xs text-rose-600">
         서버가 시즌 디자인을 지원하지 않습니다 — 서버 v2.8.0 이상이 필요해요.
       </p>
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button
           v-for="s in SEASON_THEMES"
           :key="s.code"
           type="button"
-          class="text-left rounded-xl border px-4 py-3 transition"
+          class="text-left rounded-2xl border overflow-hidden transition"
           :class="seasonTheme === s.code
-            ? 'border-rose-400 bg-rose-50 ring-1 ring-rose-300'
-            : 'border-ink-200 hover:bg-ink-50'"
+            ? 'border-accent ring-2 ring-accent/20'
+            : 'border-ink-200 hover:border-ink-300'"
           @click="seasonTheme = s.code"
         >
-          <div class="flex items-center justify-between">
-            <span class="font-medium text-ink-800">{{ s.label }}</span>
-            <span v-if="savedSeason === s.code" class="text-[11px] text-emerald-600">적용 중</span>
+          <!-- 앱 색 미리보기 (히어로 그라데이션) -->
+          <div
+            class="h-14 flex items-center justify-between px-4"
+            :style="{ background: `linear-gradient(120deg, ${s.swatch.join(', ')})` }"
+          >
+            <span class="text-2xl drop-shadow" aria-hidden="true">{{ s.emoji }}</span>
+            <span
+              v-if="savedSeason === s.code"
+              class="rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-accent"
+            >
+              적용 중
+            </span>
           </div>
-          <p class="text-xs text-ink-400 mt-0.5">{{ s.desc }}</p>
+          <div class="px-4 py-3">
+            <div class="flex items-center gap-2">
+              <span
+                class="h-4 w-4 rounded-full border-2 grid place-items-center shrink-0"
+                :class="seasonTheme === s.code ? 'border-accent' : 'border-ink-300'"
+              >
+                <span v-if="seasonTheme === s.code" class="h-2 w-2 rounded-full bg-accent" />
+              </span>
+              <span class="font-semibold text-ink-800">{{ s.label }}</span>
+            </div>
+            <p class="text-xs text-ink-400 mt-1">{{ s.desc }}</p>
+          </div>
         </button>
       </div>
+      <p
+        v-if="seasonTheme && savedSeason && seasonTheme !== savedSeason"
+        class="text-xs font-medium text-amber-600"
+      >
+        아직 저장 전이에요 — 아래 저장을 눌러야 앱에 반영됩니다.
+      </p>
     </div>
 
     <!-- 대공지(전광판) -->
