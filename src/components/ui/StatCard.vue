@@ -6,7 +6,7 @@ defineProps<{
   value: string;
   caption?: string;
   icon: Component;
-  tone?: "coral" | "rose" | "emerald" | "amber" | "blue" | "violet";
+  tone?: "accent" | "rose" | "emerald" | "amber" | "blue" | "violet";
 }>();
 </script>
 
@@ -23,7 +23,7 @@ defineProps<{
       <div
         class="h-11 w-11 rounded-2xl grid place-items-center"
         :class="{
-          'bg-accent/10 text-accent': !tone || tone === 'coral',
+          'bg-accent/10 text-accent': !tone || tone === 'accent',
           'bg-rose-50 text-rose-500': tone === 'rose',
           'bg-emerald-50 text-emerald-500': tone === 'emerald',
           'bg-amber-50 text-amber-500': tone === 'amber',

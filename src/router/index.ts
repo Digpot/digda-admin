@@ -108,7 +108,7 @@ const routes: RouteRecordRaw[] = [
         path: "/app-config",
         name: "app-config",
         component: () => import("@/views/AppConfigView.vue"),
-        meta: { title: "대공지 · 개발자 소개" }
+        meta: { title: "앱 운영 설정" }
       },
       {
         path: "/feedback",
