@@ -18,11 +18,13 @@ export default {
           900: "#191f28",
           950: "#12151f"
         },
-        // 디그팟 브랜드 코랄 (앱 primary #FF6B6B)
+        // 디그팟 브랜드 코랄 (앱 기본 시즌 primary #FF6B6B · 히어로 그라데이션)
         accent: {
           DEFAULT: "#ff6b6b",
-          soft: "#ffb3b8",
-          strong: "#ff4d4d"
+          soft: "#fff0f0",
+          light: "#ff9a76",
+          strong: "#ff4d4d",
+          deep: "#f9527f"
         }
       },
       fontFamily: {
@@ -44,8 +46,8 @@ export default {
         "3xl": "1.75rem" // 28px — 앱 카드 라운드
       },
       boxShadow: {
-        card: "0 1px 2px rgba(25, 31, 40, 0.04), 0 10px 28px rgba(25, 31, 40, 0.06)",
-        coral: "0 8px 20px rgba(255, 107, 107, 0.25)"
+        card: "0 1px 2px rgba(25, 31, 40, 0.04), 0 6px 20px rgba(25, 31, 40, 0.05)",
+        accent: "0 8px 20px rgba(255, 107, 107, 0.25)"
       }
     }
   },

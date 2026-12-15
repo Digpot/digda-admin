@@ -19,7 +19,11 @@
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-primary {
-    @apply btn bg-accent text-white shadow-coral hover:bg-accent-strong active:scale-[0.98];
+    @apply btn bg-accent text-white shadow-accent hover:bg-accent-strong active:scale-[0.98];
+  }
+  /* 연한 코랄 버튼 — 보조 행동(새로고침·필터 적용 등) */
+  .btn-soft {
+    @apply btn bg-accent-soft text-accent hover:bg-accent/15;
   }
   .btn-ghost {
     @apply btn bg-transparent text-ink-500 hover:bg-ink-100;
@@ -43,7 +47,7 @@
     @apply w-full text-left text-sm;
   }
   .table-base th {
-    @apply py-3 px-3 text-xs font-semibold tracking-wide text-ink-500 border-b border-ink-100 bg-ink-50/70;
+    @apply py-3 px-3 text-xs font-semibold tracking-wide text-ink-500 border-b border-ink-100 bg-white;
   }
   .table-base td {
     @apply py-3.5 px-3 border-b border-ink-100 text-ink-700 align-middle;
